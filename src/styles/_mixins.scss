@@ -1,0 +1,71 @@
+@use "variables" as v;
+
+@mixin respond($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: v.$bp-mobile) {
+      @content;
+    }
+  } @else if $breakpoint == tablet {
+    @media (max-width: v.$bp-tablet) {
+      @content;
+    }
+  } @else if $breakpoint == desktop {
+    @media (max-width: v.$bp-desktop) {
+      @content;
+    }
+  } @else if $breakpoint == wide {
+    @media (min-width: v.$bp-wide) {
+      @content;
+    }
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Single-line truncation with ellipsis - used a lot in table cells
+// (product names, SKUs) where overflow would break the grid layout.
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Multi-line clamp - used for product descriptions in card view.
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Focus ring that matches the Tailwind :focus-visible outline defined
+// in index.css, kept consistent for elements styled purely in SCSS.
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Custom scrollbar for constrained-height panels (e.g. mobile drawer,
+// notification dropdown) where the default browser bar looks heavy.
+@mixin thin-scrollbar {
+  scrollbar-width: thin;
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-ink-faint);
+    border-radius: v.$radius-full;
+  }
+}

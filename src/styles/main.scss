@@ -1,0 +1,39 @@
+// Single SCSS entry point - imported once in main.jsx.
+// Tailwind handles utility classes (via index.css); this file handles
+// hand-written component-level styling: keyframe animations, the
+// custom scrollbar mixin, and anything with logic Tailwind utilities
+// can't express cleanly (multi-step gradients, line-clamping, etc.)
+@use "variables";
+@use "mixins";
+@forward "animations";
+
+// Sidebar - width transitions on collapse/expand (tablet breakpoint).
+// Kept in SCSS rather than Tailwind because the width values are
+// shared constants ($sidebar-width) reused in layout calculations.
+.sidebar {
+  width: variables.$sidebar-width;
+  transition: width variables.$duration-base variables.$ease-standard;
+  @include mixins.thin-scrollbar;
+
+  &--collapsed {
+    width: variables.$sidebar-width-collapsed;
+  }
+}
+
+// Product card description clamp (card view).
+.product-card__description {
+  @include mixins.line-clamp(2);
+}
+
+// Table cell truncation for long product names / SKUs.
+.table-cell--truncate {
+  @include mixins.truncate;
+  max-width: 220px;
+}
+
+// Notification / profile dropdown panel.
+.dropdown-panel {
+  @include mixins.thin-scrollbar;
+  max-height: 320px;
+  overflow-y: auto;
+}

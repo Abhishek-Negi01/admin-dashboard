@@ -1,0 +1,281 @@
+@use "variables" as v;
+
+// Skeleton loading shimmer - moves a light gradient band across the
+// placeholder blocks while product data is being fetched.
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-inset) 0%,
+    var(--color-border) 50%,
+    var(--color-surface-inset) 100%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: v.$radius-sm;
+}
+
+// Mobile sidebar drawer slide-in from the left, paired with a fade-in
+// backdrop so the transition reads as one coordinated motion.
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drawer-enter {
+  animation: drawer-slide-in v.$duration-base v.$ease-standard forwards;
+}
+
+.backdrop-enter {
+  animation: backdrop-fade-in v.$duration-base v.$ease-standard forwards;
+}
+
+// Toast notifications slide up from the bottom-right and fade in.
+@keyframes toast-slide-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.toast-enter {
+  animation: toast-slide-in v.$duration-base v.$ease-standard forwards;
+}
+
+// Generic fade-in used for route transitions and dropdown menus.
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in v.$duration-fast v.$ease-standard forwards;
+}
+
+// Subtle scale-in for popovers (profile dropdown, filter panel).
+@keyframes scale-in {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.scale-in {
+  animation: scale-in v.$duration-fast v.$ease-standard forwards;
+  transform-origin: top right;
+}
+
+// Fade-out - reverse of fade-in, used when dismissing dropdowns/modals
+// before they unmount so the exit isn't an abrupt pop.
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.fade-out {
+  animation: fade-out v.$duration-fast v.$ease-standard forwards;
+}
+
+// Slide-up entrance - used for bottom sheets and mobile action panels.
+@keyframes slide-up-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-up-enter {
+  animation: slide-up-in v.$duration-base v.$ease-standard forwards;
+}
+
+// Slide-down entrance - used for dropdown panels that open downward
+// (e.g. filter accordion, table header sort menu).
+@keyframes slide-down-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-down-enter {
+  animation: slide-down-in v.$duration-fast v.$ease-standard forwards;
+}
+
+// Shake - used on form validation failure (e.g. wrong login credentials)
+// to draw the eye to the field/message without relying on color alone.
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+.shake {
+  animation: shake 0.5s v.$ease-standard;
+}
+
+// Pulse - used for "live" indicators (unread notification dot,
+// real-time-update badge) to signal ongoing activity at a glance.
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.pulse {
+  animation: pulse-soft 1.8s ease-in-out infinite;
+}
+
+// Spin - reusable spinner rotation, e.g. for a refresh icon during
+// polling-based real-time updates.
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+// Bounce-in - a slightly springier entrance than scale-in, reserved for
+// moments worth a bit more emphasis (e.g. a newly-arrived toast summary).
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.bounce-in {
+  animation: bounce-in 0.35s v.$ease-standard forwards;
+}
+
+// Pop-in - quick scale bump for small elements appearing inline, like a
+// freshly-toggled Published/Hidden badge or a new column being shown.
+@keyframes pop-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.25s v.$ease-standard forwards;
+}
+
+// Indeterminate progress bar sweep - for a top-of-page loading bar
+// during route transitions or background polling refreshes.
+@keyframes progress-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.4);
+  }
+  60% {
+    transform: translateX(20%) scaleX(0.6);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.4);
+  }
+}
+
+.progress-indeterminate {
+  animation: progress-indeterminate 1.2s v.$ease-standard infinite;
+  transform-origin: left center;
+}
+
+// Respect reduced-motion preference - accessibility requirement.
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .drawer-enter,
+  .backdrop-enter,
+  .toast-enter,
+  .fade-in,
+  .scale-in,
+  .fade-out,
+  .slide-up-enter,
+  .slide-down-enter,
+  .shake,
+  .pulse,
+  .spin,
+  .bounce-in,
+  .pop-in,
+  .progress-indeterminate {
+    animation: none !important;
+  }
+}
